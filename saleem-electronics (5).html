@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Saleem Electronics – LED TV Repair & Sales | Kharadar, Karachi</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=Orbitron:wght@700;900&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#0a0a0a;
+  --deep:#111318;
+  --panel:#1a1d24;
+  --card:#20242e;
+  --electric:#00d4ff;
+  --glow:#0099cc;
+  --gold:#f5a623;
+  --white:#f0f4ff;
+  --muted:#8a90a0;
+  --red:#ff3b3b;
+}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:'Inter',sans-serif;overflow-x:hidden}
+
+/* SCANLINE OVERLAY */
+body::before{
+  content:'';position:fixed;inset:0;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,212,255,0.015) 2px,rgba(0,212,255,0.015) 4px);
+  pointer-events:none;z-index:9999;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;height:70px;
+  background:rgba(10,10,10,0.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(0,212,255,0.15);
+}
+.nav-logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.6rem;letter-spacing:3px;
+  color:var(--white);
+  display:flex;align-items:center;gap:10px;
+}
+.nav-logo .dot{
+  width:10px;height:10px;border-radius:50%;
+  background:var(--electric);
+  box-shadow:0 0 12px var(--electric);
+  animation:blink 1.5s infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.85rem;font-weight:500;letter-spacing:1px;text-transform:uppercase;transition:color .3s}
+.nav-links a:hover{color:var(--electric)}
+.nav-cta{
+  background:var(--electric);color:var(--black);
+  padding:8px 20px;border-radius:4px;
+  font-size:.8rem;font-weight:700;text-decoration:none;letter-spacing:1px;
+  transition:all .3s;
+}
+.nav-cta:hover{background:#fff;transform:translateY(-1px)}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:0 5%;padding-top:70px;
+  position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 70% 50%, rgba(0,153,204,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 20% 80%, rgba(245,166,35,0.06) 0%, transparent 60%),
+    var(--black);
+}
+/* Animated grid */
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+  background-size:60px 60px;
+  animation:gridMove 20s linear infinite;
+}
+@keyframes gridMove{0%{transform:translateY(0)}100%{transform:translateY(60px)}}
+
+/* TV Screen element */
+.hero-tv{
+  position:absolute;right:5%;top:50%;transform:translateY(-50%);
+  width:min(480px, 45vw);
+  display:flex;flex-direction:column;align-items:center;
+}
+.tv-body{
+  width:100%;
+  background:linear-gradient(145deg,#1a1a2e,#0d0d1a);
+  border:3px solid rgba(0,212,255,0.3);
+  border-radius:12px;
+  padding:12px;
+  box-shadow:0 0 60px rgba(0,212,255,0.15), 0 0 120px rgba(0,212,255,0.05), inset 0 0 30px rgba(0,0,0,0.5);
+  position:relative;
+}
+.tv-screen{
+  width:100%;aspect-ratio:16/9;
+  background:var(--deep);
+  border-radius:6px;overflow:hidden;
+  position:relative;
+  border:1px solid rgba(0,212,255,0.2);
+}
+.tv-carousel{
+  display:flex;width:300%;height:100%;
+  animation:tvSlide 9s infinite;
+}
+@keyframes tvSlide{
+  0%,28%{transform:translateX(0)}
+  33%,61%{transform:translateX(-33.333%)}
+  66%,94%{transform:translateX(-66.666%)}
+  99%,100%{transform:translateX(0)}
+}
+.tv-slide{
+  width:33.333%;height:100%;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:8px;padding:20px;text-align:center;
+}
+.tv-slide:nth-child(1){background:linear-gradient(135deg,#0d1117,#1a0533)}
+.tv-slide:nth-child(2){background:linear-gradient(135deg,#001a2e,#0a2040)}
+.tv-slide:nth-child(3){background:linear-gradient(135deg,#1a1200,#2a1a00)}
+.tv-slide-icon{font-size:2.5rem;line-height:1}
+.tv-slide-label{font-family:'Bebas Neue';font-size:1.1rem;letter-spacing:3px;color:var(--electric)}
+.tv-slide-sub{font-size:.65rem;color:var(--muted);letter-spacing:1px}
+.tv-scanline{
+  position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,0.15) 3px,rgba(0,0,0,0.15) 4px);
+  pointer-events:none;
+}
+.tv-scanbar{
+  position:absolute;left:0;right:0;height:40px;
+  background:linear-gradient(to bottom,transparent,rgba(0,212,255,0.08),transparent);
+  animation:scanbar 4s linear infinite;
+}
+@keyframes scanbar{0%{top:-40px}100%{top:100%}}
+.tv-stand-neck{width:30%;height:25px;background:linear-gradient(to bottom,#1a1d24,#111);margin:0 auto}
+.tv-stand-base{width:60%;height:10px;background:linear-gradient(to bottom,#111,#0a0a0a);border-radius:4px;margin:0 auto}
+.tv-brand-strip{
+  position:absolute;bottom:14px;right:16px;
+  font-family:'Orbitron',monospace;font-size:.55rem;letter-spacing:2px;color:rgba(0,212,255,0.4);
+}
+/* Power LED */
+.tv-power{
+  position:absolute;bottom:14px;left:16px;
+  width:6px;height:6px;border-radius:50%;
+  background:var(--electric);
+  box-shadow:0 0 8px var(--electric);
+  animation:blink 2s infinite;
+}
+
+.hero-content{position:relative;z-index:2;max-width:50%}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(0,212,255,0.08);
+  border:1px solid rgba(0,212,255,0.25);
+  border-radius:100px;padding:6px 16px;
+  font-size:.75rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  color:var(--electric);margin-bottom:1.5rem;
+}
+.hero-eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--electric);box-shadow:0 0 8px var(--electric);animation:blink 1.5s infinite}
+.hero-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(3rem,6vw,6rem);
+  line-height:.95;letter-spacing:2px;
+  margin-bottom:1rem;
+}
+.hero-title .accent{color:var(--electric);text-shadow:0 0 30px rgba(0,212,255,0.5)}
+.hero-title .gold{color:var(--gold)}
+.hero-sub{
+  font-size:1rem;color:var(--muted);line-height:1.7;
+  max-width:420px;margin-bottom:2rem;font-weight:300;
+}
+.hero-sub strong{color:var(--white);font-weight:600}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3rem}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--electric);color:var(--black);
+  padding:14px 28px;border-radius:6px;
+  font-size:.9rem;font-weight:700;text-decoration:none;letter-spacing:1px;
+  transition:all .3s;border:none;cursor:pointer;
+}
+.btn-primary:hover{background:#fff;transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,212,255,0.4)}
+.btn-secondary{
+  display:inline-flex;align-items:center;gap:8px;
+  background:transparent;color:var(--white);
+  padding:14px 28px;border-radius:6px;border:1px solid rgba(255,255,255,0.2);
+  font-size:.9rem;font-weight:500;text-decoration:none;letter-spacing:1px;
+  transition:all .3s;cursor:pointer;
+}
+.btn-secondary:hover{border-color:var(--electric);color:var(--electric)}
+.btn-book-repair{
+  display:inline-flex;align-items:center;
+  background:var(--electric);color:#0a0f1a;
+  padding:16px 36px;border-radius:10px;
+  font-size:1rem;font-weight:700;text-decoration:none;letter-spacing:1px;
+  transition:all .3s;border:none;cursor:pointer;
+  box-shadow:0 4px 24px rgba(0,212,255,0.35);
+}
+.btn-book-repair:hover{background:#33ddff;transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,212,255,0.5)}
+.hero-stats{
+  display:flex;gap:2.5rem;
+}
+.stat{display:flex;flex-direction:column;gap:4px}
+.stat-num{
+  font-family:'Bebas Neue';font-size:2rem;letter-spacing:2px;
+  color:var(--electric);line-height:1;
+}
+.stat-label{font-size:.7rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase}
+
+/* MARQUEE TICKER */
+.ticker{
+  background:rgba(0,212,255,0.08);
+  border-top:1px solid rgba(0,212,255,0.15);
+  border-bottom:1px solid rgba(0,212,255,0.15);
+  padding:14px 0;overflow:hidden;
+  position:relative;z-index:2;
+}
+.ticker-inner{
+  display:flex;gap:0;
+  animation:ticker 25s linear infinite;
+  white-space:nowrap;
+}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.ticker-item{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:0 2.5rem;
+  font-size:.8rem;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);
+}
+.ticker-item .sep{color:var(--electric);font-size:1rem}
+
+/* SERVICES */
+.services{padding:100px 5%}
+.section-eyebrow{
+  font-size:.75rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;
+  color:var(--electric);margin-bottom:1rem;
+}
+.section-title{
+  font-family:'Bebas Neue';font-size:clamp(2.5rem,4vw,4rem);
+  letter-spacing:2px;margin-bottom:1rem;line-height:1;
+}
+.section-sub{font-size:.95rem;color:var(--muted);max-width:500px;line-height:1.7}
+.section-header{margin-bottom:4rem}
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.5px;
+  border:1.5px solid rgba(0,212,255,0.1);
+  border-radius:12px;overflow:hidden;
+}
+.service-card{
+  background:var(--panel);
+  padding:2.5rem;
+  position:relative;overflow:hidden;
+  transition:all .4s;
+  cursor:default;
+}
+.service-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(0,212,255,0.05),transparent);
+  opacity:0;transition:opacity .4s;
+}
+.service-card:hover{background:var(--card);transform:translateY(-2px)}
+.service-card:hover::before{opacity:1}
+.service-card:hover .service-icon{transform:scale(1.1);filter:drop-shadow(0 0 12px var(--electric))}
+.service-icon{font-size:2.5rem;margin-bottom:1.2rem;display:block;transition:all .4s}
+.service-title{
+  font-family:'Bebas Neue';font-size:1.4rem;letter-spacing:2px;
+  color:var(--white);margin-bottom:.6rem;
+}
+.service-desc{font-size:.85rem;color:var(--muted);line-height:1.7}
+.service-tag{
+  display:inline-block;margin-top:1rem;
+  background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.2);
+  border-radius:100px;padding:4px 12px;
+  font-size:.7rem;color:var(--electric);letter-spacing:1px;font-weight:600;
+}
+
+/* BRANDS CAROUSEL */
+.brands{
+  padding:80px 5%;
+  background:var(--deep);
+  border-top:1px solid rgba(255,255,255,0.05);
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+.brands-scroll{overflow:hidden;margin-top:3rem}
+.brands-track{
+  display:flex;gap:0;
+  animation:brandsScroll 18s linear infinite;
+}
+@keyframes brandsScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.brand-pill{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--panel);border:1px solid rgba(255,255,255,0.06);
+  border-radius:8px;padding:16px 28px;margin:0 8px;
+  white-space:nowrap;transition:all .3s;min-width:fit-content;
+}
+.brand-pill:hover{border-color:rgba(0,212,255,0.3);background:var(--card)}
+.brand-name{font-family:'Bebas Neue';font-size:1.1rem;letter-spacing:3px;color:var(--muted)}
+.brand-dot{width:6px;height:6px;border-radius:50%;background:var(--electric)}
+
+/* BANNER CAROUSEL */
+.banner-section{padding:80px 5%}
+.carousel-wrapper{position:relative;overflow:hidden;border-radius:16px}
+.carousel-track{
+  display:flex;
+  transition:transform .6s cubic-bezier(.25,.46,.45,.94);
+}
+.carousel-slide{
+  min-width:100%;padding:80px 8%;
+  display:flex;flex-direction:column;justify-content:center;
+  min-height:400px;position:relative;overflow:hidden;
+}
+.carousel-slide:nth-child(1){background:linear-gradient(135deg,#001a2e 0%,#003355 50%,#001a2e 100%)}
+.carousel-slide:nth-child(2){background:linear-gradient(135deg,#1a0a00 0%,#3d1a00 50%,#1a0a00 100%)}
+.carousel-slide:nth-child(3){background:linear-gradient(135deg,#0a001a 0%,#200033 50%,#0a001a 100%)}
+.carousel-slide:nth-child(4){background:linear-gradient(135deg,#001a0a 0%,#003319 50%,#001a0a 100%)}
+.slide-bg-text{
+  position:absolute;right:-2%;top:50%;transform:translateY(-50%);
+  font-family:'Bebas Neue';font-size:min(22vw,18rem);letter-spacing:-5px;
+  color:rgba(255,255,255,0.03);line-height:1;pointer-events:none;user-select:none;
+}
+.slide-eyebrow{
+  font-size:.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  margin-bottom:1rem;opacity:.7;
+}
+.slide-title{
+  font-family:'Bebas Neue';font-size:clamp(2.5rem,5vw,5rem);
+  letter-spacing:2px;line-height:1;margin-bottom:1rem;
+}
+.slide-desc{font-size:.95rem;color:rgba(255,255,255,0.65);max-width:500px;line-height:1.7;margin-bottom:2rem}
+.slide-cta{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:13px 26px;border-radius:6px;
+  font-size:.85rem;font-weight:700;text-decoration:none;letter-spacing:1px;
+  transition:all .3s;width:fit-content;
+}
+/* Carousel Controls */
+.carousel-controls{
+  display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:1.5rem;
+}
+.carousel-btn{
+  width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,0.15);
+  background:var(--panel);color:var(--white);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all .3s;font-size:1.1rem;
+}
+.carousel-btn:hover{border-color:var(--electric);color:var(--electric);background:rgba(0,212,255,0.1)}
+.carousel-dots{display:flex;gap:.5rem}
+.carousel-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:rgba(255,255,255,0.2);cursor:pointer;transition:all .3s;border:none;
+}
+.carousel-dot.active{background:var(--electric);box-shadow:0 0 8px var(--electric);width:24px;border-radius:4px}
+
+/* EXPERIENCE */
+.experience{
+  padding:100px 5%;
+  background:var(--deep);
+}
+.exp-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;
+}
+.exp-visual{position:relative}
+.exp-badge{
+  background:linear-gradient(135deg,var(--panel),var(--card));
+  border:1px solid rgba(0,212,255,0.2);border-radius:16px;
+  padding:3rem;text-align:center;position:relative;overflow:hidden;
+}
+.exp-badge::before{
+  content:'';position:absolute;inset:-50%;
+  background:conic-gradient(from 0deg,transparent 0deg,rgba(0,212,255,0.08) 60deg,transparent 120deg);
+  animation:rotateConic 6s linear infinite;
+}
+@keyframes rotateConic{to{transform:rotate(360deg)}}
+.exp-number{
+  font-family:'Bebas Neue';font-size:8rem;line-height:1;
+  color:var(--electric);text-shadow:0 0 60px rgba(0,212,255,0.4);
+  position:relative;z-index:1;
+}
+.exp-label{
+  font-family:'Bebas Neue';font-size:1.5rem;letter-spacing:4px;
+  color:var(--white);position:relative;z-index:1;
+}
+.exp-sublabel{font-size:.8rem;color:var(--muted);letter-spacing:2px;position:relative;z-index:1;margin-top:.5rem}
+.mini-cards{
+  display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem;
+}
+.mini-card{
+  background:var(--panel);border:1px solid rgba(255,255,255,0.06);border-radius:10px;
+  padding:1.2rem;text-align:center;
+}
+.mini-card-num{font-family:'Bebas Neue';font-size:1.8rem;color:var(--gold)}
+.mini-card-label{font-size:.7rem;color:var(--muted);letter-spacing:1px}
+.exp-list{list-style:none;margin-top:2rem;display:flex;flex-direction:column;gap:1rem}
+.exp-list li{
+  display:flex;align-items:flex-start;gap:12px;
+  font-size:.9rem;color:var(--muted);line-height:1.6;
+}
+.exp-list li::before{
+  content:'◆';color:var(--electric);font-size:.6rem;flex-shrink:0;margin-top:.35rem;
+}
+
+/* CONTACT */
+.contact{padding:100px 5%;position:relative;overflow:hidden}
+.contact::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--electric),transparent);
+}
+.contact-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;
+}
+.contact-info{display:flex;flex-direction:column;gap:2rem}
+.contact-item{
+  display:flex;align-items:flex-start;gap:1.2rem;
+  padding:1.5rem;
+  background:var(--panel);border:1px solid rgba(255,255,255,0.06);border-radius:12px;
+  transition:all .3s;
+}
+.contact-item:hover{border-color:rgba(0,212,255,0.25);background:var(--card)}
+.contact-icon{
+  width:44px;height:44px;border-radius:10px;
+  background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;flex-shrink:0;
+}
+.contact-label{font-size:.7rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:.3rem}
+.contact-value{font-size:.95rem;color:var(--white);font-weight:500;line-height:1.5}
+.contact-value a{color:var(--electric);text-decoration:none}
+.contact-value a:hover{text-decoration:underline}
+.map-placeholder{
+  background:var(--panel);border:1px solid rgba(0,212,255,0.15);border-radius:12px;
+  overflow:hidden;position:relative;min-height:400px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;
+}
+.map-grid-bg{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(0,212,255,0.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,212,255,0.06) 1px,transparent 1px);
+  background-size:30px 30px;
+}
+.map-pin{position:relative;z-index:1;text-align:center}
+.map-pin-icon{font-size:3rem;animation:bounce 2s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.map-pin-label{font-family:'Bebas Neue';font-size:1.2rem;letter-spacing:3px;color:var(--electric);margin-top:.5rem}
+.map-pin-addr{font-size:.8rem;color:var(--muted);margin-top:.25rem;text-align:center;padding:0 1rem}
+.map-pulse{
+  position:absolute;z-index:0;
+  width:80px;height:80px;border-radius:50%;
+  border:2px solid rgba(0,212,255,0.3);
+  animation:mapPulse 2s ease-out infinite;
+}
+.map-pulse:nth-child(2){animation-delay:.5s}
+.map-pulse:nth-child(3){animation-delay:1s}
+@keyframes mapPulse{0%{transform:scale(0);opacity:1}100%{transform:scale(4);opacity:0}}
+
+/* HOURS */
+.hours-grid{
+  display:grid;grid-template-columns:repeat(7,1fr);gap:.5rem;
+  margin-top:2rem;
+}
+.hour-day{
+  background:var(--panel);border:1px solid rgba(255,255,255,0.06);
+  border-radius:8px;padding:.8rem .5rem;text-align:center;
+}
+.hour-day.today{border-color:rgba(0,212,255,0.4);background:rgba(0,212,255,0.08)}
+.hour-day-name{font-size:.6rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:.4rem}
+.hour-day-open{font-size:.65rem;color:var(--electric);font-weight:600}
+.hour-day-closed{font-size:.65rem;color:var(--red);font-weight:600}
+
+/* FOOTER */
+footer{
+  background:var(--deep);
+  border-top:1px solid rgba(255,255,255,0.05);
+  padding:50px 5% 30px;
+}
+.footer-top{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-bottom:2rem;border-bottom:1px solid rgba(255,255,255,0.05);margin-bottom:2rem;
+}
+.footer-logo{font-family:'Bebas Neue';font-size:1.6rem;letter-spacing:3px}
+.footer-tagline{font-size:.8rem;color:var(--muted)}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:.75rem;color:var(--muted);
+}
+
+/* WHATSAPP FLOAT */
+.wa-float{
+  position:fixed;bottom:24px;right:24px;z-index:9998;
+  width:56px;height:56px;border-radius:50%;
+  background:#25D366;color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;text-decoration:none;
+  box-shadow:0 4px 20px rgba(37,211,102,0.4);
+  animation:waFloat 3s ease-in-out infinite;
+  transition:transform .3s;
+}
+.wa-float:hover{transform:scale(1.1)}
+@keyframes waFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+/* ANIMATIONS */
+.reveal{opacity:0;transform:translateY(30px);transition:all .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* HAMBURGER */
+.nav-burger{
+  display:none;flex-direction:column;justify-content:center;gap:5px;
+  width:40px;height:40px;background:transparent;border:none;cursor:pointer;padding:6px;
+}
+.nav-burger span{
+  display:block;height:2px;border-radius:2px;
+  background:var(--white);transition:all .3s;
+}
+.nav-burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-burger.open span:nth-child(2){opacity:0}
+.nav-burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* MOBILE MENU DRAWER */
+.mobile-menu{
+  display:none;position:fixed;top:60px;left:0;right:0;z-index:999;
+  background:rgba(10,10,10,0.98);backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(0,212,255,0.15);
+  padding:1.5rem 5%;flex-direction:column;
+  transform:translateY(-10px);opacity:0;
+  transition:all .3s ease;pointer-events:none;
+}
+.mobile-menu.open{transform:translateY(0);opacity:1;pointer-events:all}
+.mobile-menu ul{list-style:none;display:flex;flex-direction:column;gap:0}
+.mobile-menu ul li a{
+  display:block;padding:1rem 0;
+  font-size:1rem;font-weight:500;letter-spacing:1px;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+  transition:color .2s;
+}
+.mobile-menu ul li a:hover{color:var(--electric)}
+.mobile-overlay{
+  display:none;position:fixed;inset:0;z-index:998;background:rgba(0,0,0,0.5);
+}
+@media(max-width:600px){
+  .nav-burger{display:flex}
+  .nav-cta-desktop{display:none}
+  .mobile-menu{display:flex}
+  .mobile-overlay.open{display:block}
+}
+
+/* ── RESPONSIVE ── */
+
+/* Tablet (≤900px) */
+@media(max-width:900px){
+  .hero-tv{display:none}
+  .hero-content{max-width:100%}
+  .exp-grid,.contact-grid{grid-template-columns:1fr;gap:3rem}
+  .nav-links{display:none}
+  .hours-grid{grid-template-columns:repeat(4,1fr)}
+  .brands-track{animation-duration:18s}
+}
+
+/* Mobile (≤600px) */
+@media(max-width:600px){
+
+  /* NAV */
+  nav{padding:0 4%;height:60px}
+  .nav-logo{font-size:1.3rem;letter-spacing:2px}
+  .nav-cta{padding:7px 14px;font-size:.7rem}
+
+  /* HERO */
+  .hero{padding:0 4%;padding-top:60px;min-height:100svh;justify-content:center}
+  .hero-eyebrow{font-size:.65rem;padding:5px 12px}
+  .hero-title{font-size:clamp(2.6rem,14vw,4rem);letter-spacing:1px}
+  .hero-sub{font-size:.9rem;margin-bottom:1.5rem}
+  .btn-book-repair{width:100%;justify-content:center;padding:16px 24px;font-size:.95rem}
+  .hero-actions{margin-bottom:2rem}
+  .hero-stats{gap:1.2rem;flex-wrap:wrap}
+  .stat-num{font-size:1.6rem}
+  .stat-label{font-size:.62rem}
+
+  /* TICKER */
+  .ticker{padding:10px 0}
+  .ticker-item{font-size:.7rem;padding:0 1.5rem}
+
+  /* SERVICES */
+  .services{padding:70px 4%}
+  .services-grid{grid-template-columns:1fr}
+  .service-card{padding:2rem}
+  .section-title{font-size:clamp(2rem,9vw,3rem)}
+
+  /* BRANDS */
+  .brands{padding:60px 4%}
+
+  /* CAROUSEL (deals/promos) */
+  .carousel-slide{padding:2.5rem 1.5rem}
+  .slide-title{font-size:clamp(1.6rem,8vw,2.5rem)}
+  .slide-desc{font-size:.85rem}
+
+  /* EXPERIENCE */
+  .experience{padding:70px 4%}
+  .exp-badge{padding:2rem}
+  .exp-number{font-size:5.5rem}
+  .mini-cards{grid-template-columns:1fr 1fr;gap:.75rem}
+  .mini-card{padding:.9rem}
+  .mini-card-num{font-size:1.4rem}
+
+  /* CONTACT */
+  .contact{padding:70px 4%}
+  .contact-grid{gap:2.5rem}
+  .contact-item{padding:1.1rem}
+  .hours-grid{grid-template-columns:repeat(4,1fr);gap:.4rem}
+  .hour-day{padding:.6rem .3rem}
+  .hour-day-name{font-size:.55rem}
+  .hour-day-open,.hour-day-closed{font-size:.6rem}
+  .map-placeholder{min-height:300px}
+
+  /* FOOTER */
+  .footer-top{flex-direction:column;gap:1.2rem;text-align:center;align-items:center}
+  .footer-top > div:last-child{flex-direction:column;gap:.75rem;width:100%}
+  .footer-top .btn-primary,
+  .footer-top .btn-secondary{justify-content:center;width:100%;font-size:.85rem}
+  .footer-bottom{flex-direction:column;gap:.5rem;text-align:center;font-size:.7rem}
+
+  /* WHATSAPP FLOAT */
+  .wa-float{bottom:16px;right:16px;width:50px;height:50px;font-size:1.4rem}
+}
+
+/* Very small screens (≤380px) */
+@media(max-width:380px){
+  .hero-title{font-size:2.4rem}
+  .hours-grid{grid-template-columns:repeat(2,1fr)}
+  .mini-cards{grid-template-columns:1fr}
+  .hero-stats{gap:1rem}
+}
+</style>
+</head>
+<body>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/923317597714" class="wa-float" target="_blank" title="Chat on WhatsApp">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="28" height="28" fill="#fff">
+    <path d="M16 1C7.729 1 1 7.729 1 16c0 2.694.703 5.228 1.93 7.424L1 31l7.744-2.03A14.93 14.93 0 0016 31c8.271 0 15-6.729 15-15S24.271 1 16 1zm0 27.5a12.43 12.43 0 01-6.355-1.744l-.455-.27-4.598 1.205 1.227-4.476-.297-.46A12.43 12.43 0 013.5 16C3.5 9.096 9.096 3.5 16 3.5S28.5 9.096 28.5 16 22.904 28.5 16 28.5z"/>
+    <path d="M22.003 19.178c-.328-.164-1.94-.957-2.24-1.066-.299-.109-.517-.164-.735.164-.218.328-.844 1.066-.035 1.285.218.054 1.394.492 2.241 1.339.847.847 1.34 1.887 1.394 2.023.054.136-.109.299-.273.381-.164.082-.735.191-1.394-.273-.659-.464-1.339-1.12-1.831-1.612-.492-.492-1.23-1.394-1.667-1.94-.437-.546-1.066-1.339-1.066-2.023 0-.684.328-1.23.601-1.503.273-.273.601-.355.847-.355.246 0 .437.027.601.055.164.027.382.082.519.355.136.273.437.957.437 1.066 0 .109.027.218-.082.355-.109.136-.164.191-.273.3-.109.109-.218.218-.109.437.109.218.492.847.984 1.394.574.601 1.12.847 1.394.957.273.109.437.082.601-.055.164-.136.656-.765.82-1.039.164-.273.328-.218.546-.136.218.082 1.394.656 1.64.793.245.136.41.218.464.328.054.109.054.628-.273.957-.328.328-1.12.984-2.077.984-.165 0-.328-.027-.492-.055z"/>
+  </svg>
+</a>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="dot"></div>
+    SALEEM ELECTRONICS
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#brands">Brands</a></li>
+    <li><a href="#experience">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="tel:03317597714" class="nav-cta nav-cta-desktop">📞 Call Now</a>
+  <button class="nav-burger" id="navBurger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="#services" onclick="closeMobileMenu()">Services</a></li>
+    <li><a href="#brands" onclick="closeMobileMenu()">Brands</a></li>
+    <li><a href="#experience" onclick="closeMobileMenu()">About</a></li>
+    <li><a href="#contact" onclick="closeMobileMenu()">Contact</a></li>
+  </ul>
+  <a href="tel:03317597714" class="btn-primary" style="margin-top:1.5rem;justify-content:center">📞 Call Now</a>
+  <a href="https://wa.me/923317597714" class="btn-book-repair" style="margin-top:.75rem;justify-content:center">Book a Repair →</a>
+</div>
+<div class="mobile-overlay" id="mobileOverlay" onclick="closeMobileMenu()"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-content reveal">
+    <div class="hero-eyebrow">Kharadar, Karachi · Est. 1985</div>
+    <h1 class="hero-title">
+      TV LED<br/>
+      <span class="accent">REPAIRING</span><br/>
+      <span class="gold">SERVICE</span>
+    </h1>
+    <p class="hero-sub">
+      <strong>40 years of trusted expertise</strong> — Saleem Electronics repairs all brands, all models. 
+      Samsung, Sony, TCL, EcoStar, Philips & more. Fast diagnosis, honest pricing.
+    </p>
+    <div class="hero-actions">
+      <a href="https://wa.me/923317597714?text=Hello%20Saleem%20Electronics%2C%20I%20would%20like%20to%20book%20a%20TV%20repair." target="_blank" class="btn-book-repair">
+        Book a Repair →
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">40+</span>
+        <span class="stat-label">Years Experience</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">All</span>
+        <span class="stat-label">Brands Covered</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">1000s</span>
+        <span class="stat-label">TVs Repaired</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TV ELEMENT -->
+  <div class="hero-tv reveal">
+    <div class="tv-body">
+      <div class="tv-screen">
+        <div class="tv-carousel">
+          <div class="tv-slide">
+            <span class="tv-slide-icon">🔧</span>
+            <div class="tv-slide-label">Expert Repair</div>
+            <div class="tv-slide-sub">All Models · All Brands</div>
+          </div>
+          <div class="tv-slide">
+            <span class="tv-slide-icon">📺</span>
+            <div class="tv-slide-label">Buy & Sell</div>
+            <div class="tv-slide-sub">Quality Used LEDs</div>
+          </div>
+          <div class="tv-slide">
+            <span class="tv-slide-icon">⚡</span>
+            <div class="tv-slide-label">40 Years Trust</div>
+            <div class="tv-slide-sub">Kharadar, Karachi</div>
+          </div>
+        </div>
+        <div class="tv-scanline"></div>
+        <div class="tv-scanbar"></div>
+        <div class="tv-power"></div>
+        <div class="tv-brand-strip">SALEEM ELECTRONICS</div>
+      </div>
+      <div class="tv-stand-neck"></div>
+      <div class="tv-stand-base"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner" id="tickerInner">
+    <span class="ticker-item"><span class="sep">◆</span> LED TV Repair</span>
+    <span class="ticker-item"><span class="sep">◆</span> Screen Replacement</span>
+    <span class="ticker-item"><span class="sep">◆</span> Backlight Repair</span>
+    <span class="ticker-item"><span class="sep">◆</span> Board Repair</span>
+    <span class="ticker-item"><span class="sep">◆</span> Used LED Sales</span>
+    <span class="ticker-item"><span class="sep">◆</span> Samsung Specialist</span>
+    <span class="ticker-item"><span class="sep">◆</span> Sony Expert</span>
+    <span class="ticker-item"><span class="sep">◆</span> TCL Repair</span>
+    <span class="ticker-item"><span class="sep">◆</span> EcoStar Service</span>
+    <span class="ticker-item"><span class="sep">◆</span> Philips Repair</span>
+    <span class="ticker-item"><span class="sep">◆</span> LED TV Repair</span>
+    <span class="ticker-item"><span class="sep">◆</span> Screen Replacement</span>
+    <span class="ticker-item"><span class="sep">◆</span> Backlight Repair</span>
+    <span class="ticker-item"><span class="sep">◆</span> Board Repair</span>
+    <span class="ticker-item"><span class="sep">◆</span> Used LED Sales</span>
+    <span class="ticker-item"><span class="sep">◆</span> Samsung Specialist</span>
+    <span class="ticker-item"><span class="sep">◆</span> Sony Expert</span>
+    <span class="ticker-item"><span class="sep">◆</span> TCL Repair</span>
+    <span class="ticker-item"><span class="sep">◆</span> EcoStar Service</span>
+    <span class="ticker-item"><span class="sep">◆</span> Philips Repair</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">What We Do</div>
+    <h2 class="section-title">Our Services</h2>
+    <p class="section-sub">From a flickering screen to complete board failure — we fix it all with honesty and speed.</p>
+  </div>
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <span class="service-icon">🖥️</span>
+      <div class="service-title">LED TV Repair</div>
+      <p class="service-desc">Complete diagnosis and repair of all LED televisions. No power, no picture, no sound — we troubleshoot everything at the component level.</p>
+      <span class="service-tag">All Sizes Accepted</span>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">💡</span>
+      <div class="service-title">Backlight Repair</div>
+      <p class="service-desc">Dark screen or dim picture? We replace faulty backlight strips and drivers to restore full brightness without breaking the bank.</p>
+      <span class="service-tag">Same Day Available</span>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">⚙️</span>
+      <div class="service-title">Board-Level Service</div>
+      <p class="service-desc">Main board, power board, T-Con board — we repair at the component level, saving you money versus a full board replacement.</p>
+      <span class="service-tag">Component Repair</span>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🪟</span>
+      <div class="service-title">Panel Replacement</div>
+      <p class="service-desc">Cracked or dead screen? We source and fit replacement panels for most brands and sizes at competitive prices.</p>
+      <span class="service-tag">OEM Quality</span>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">📦</span>
+      <div class="service-title">Buy Used LEDs</div>
+      <p class="service-desc">Selling your old or damaged LED TV? We purchase used TVs at fair prices. All conditions considered — working or not.</p>
+      <span class="service-tag">Instant Cash</span>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🛒</span>
+      <div class="service-title">Sell Used LEDs</div>
+      <p class="service-desc">Looking for an affordable TV? We have quality tested second-hand LEDs available at prices that make sense. All fully checked before sale.</p>
+      <span class="service-tag">Tested & Verified</span>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">💾</span>
+      <div class="service-title">Software & Firmware</div>
+      <p class="service-desc">TV stuck on logo, factory reset issues, or software errors? We flash and update firmware for all smart TV brands — restoring full functionality fast.</p>
+      <span class="service-tag">All Smart TVs</span>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🔌</span>
+      <div class="service-title">Power Supply Issues</div>
+      <p class="service-desc">TV not turning on, tripping, or showing power faults? We diagnose and repair power supply boards and voltage regulators at component level — no guesswork.</p>
+      <span class="service-tag">Same Day Fix</span>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section class="brands" id="brands">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">Compatible With</div>
+    <h2 class="section-title">All Major Brands</h2>
+    <p class="section-sub">40 years of experience means we've seen every brand, every model, every fault — and fixed it.</p>
+  </div>
+  <div class="brands-scroll">
+    <div class="brands-track" id="brandsTrack">
+      <div class="brand-pill"><div class="brand-dot"></div><div class="brand-name">SAMSUNG</div></div>
+      <div class="brand-pill"><div class="brand-dot"></div><div class="brand-name">SONY</div></div>
+      <div class="brand-pill"><div class="brand-dot"></div><div class="brand-name">TCL</div></div>
+      <div class="brand-pill"><div class="brand-dot"></div><div class="brand-name">ECOSTAR</div></div>
+      <div class="brand-pill"><div class="brand-dot"></div><div class="brand-name">PHILIPS</div></div>
+      <div class="brand-pill"><div class="brand-dot"></div><div class="brand-name">LG</div></div>
+      <div class="brand-pill"><div class="brand-dot"></div><div class="brand-name">HAIER</div></div>
+      <div class="brand-pill"><div class="brand-dot"></div><div class="brand-name">HISENSE</div></div>
+      <div class="brand-pill"><div class="brand-dot"></div><div class="brand-name">PANASONIC</div></div>
+      <div class="brand-pill"><div class="brand-dot"></div><div class="brand-name">ORIENT</div></div>
+      <div class="brand-pill"><div class="brand-dot"></div><div class="brand-name">DAWLANCE</div></div>
+      <div class="brand-pill"><div class="brand-dot"></div><div class="brand-name">CHANGHONG</div></div>
+      <!-- Duplicate for seamless loop -->
+      <div class="brand-pill"><div class="brand-dot"></div><div class="brand-name">SAMSUNG</div></div>
+      <div class="brand-pill"><div class="brand-dot"></div><div class="brand-name">SONY</div></div>
+      <div class="brand-pill"><div class="brand-dot"></div><div class="brand-name">TCL</div></div>
+      <div class="brand-pill"><div class="brand-dot"></div><div class="brand-name">ECOSTAR</div></div>
+      <div class="brand-pill"><div class="brand-dot"></div><div class="brand-name">PHILIPS</div></div>
+      <div class="brand-pill"><div class="brand-dot"></div><div class="brand-name">LG</div></div>
+      <div class="brand-pill"><div class="brand-dot"></div><div class="brand-name">HAIER</div></div>
+      <div class="brand-pill"><div class="brand-dot"></div><div class="brand-name">HISENSE</div></div>
+      <div class="brand-pill"><div class="brand-dot"></div><div class="brand-name">PANASONIC</div></div>
+      <div class="brand-pill"><div class="brand-dot"></div><div class="brand-name">ORIENT</div></div>
+      <div class="brand-pill"><div class="brand-dot"></div><div class="brand-name">DAWLANCE</div></div>
+      <div class="brand-pill"><div class="brand-dot"></div><div class="brand-name">CHANGHONG</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BANNER CAROUSEL -->
+<section class="banner-section">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">Why Choose Us</div>
+    <h2 class="section-title">Our Promise</h2>
+  </div>
+  <div class="carousel-wrapper reveal">
+    <div class="carousel-track" id="carouselTrack">
+
+      <div class="carousel-slide">
+        <div class="slide-bg-text">FIX</div>
+        <div class="slide-eyebrow" style="color:#00d4ff">◆ Repair Excellence</div>
+        <h3 class="slide-title" style="color:#fff">No Fix,<br/><span style="color:#00d4ff">No Charge</span></h3>
+        <p class="slide-desc">We diagnose first. If we can't repair it, you pay nothing for the diagnosis. That's how we've built trust for 40 years.</p>
+        <a href="https://wa.me/923317597714?text=Hello%20Saleem%20Electronics%2C%20I%20would%20like%20to%20book%20a%20TV%20repair." target="_blank" class="slide-cta" style="background:#00d4ff;color:#000;display:inline-flex;align-items:center;gap:10px">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="18" height="18" fill="#000"><path d="M16 1C7.729 1 1 7.729 1 16c0 2.694.703 5.228 1.93 7.424L1 31l7.744-2.03A14.93 14.93 0 0016 31c8.271 0 15-6.729 15-15S24.271 1 16 1zm0 27.5a12.43 12.43 0 01-6.355-1.744l-.455-.27-4.598 1.205 1.227-4.476-.297-.46A12.43 12.43 0 013.5 16C3.5 9.096 9.096 3.5 16 3.5S28.5 9.096 28.5 16 22.904 28.5 16 28.5z"/><path d="M22.003 19.178c-.328-.164-1.94-.957-2.24-1.066-.299-.109-.517-.164-.735.164-.218.328-.844 1.066-.035 1.285.218.054 1.394.492 2.241 1.339.847.847 1.34 1.887 1.394 2.023.054.136-.109.299-.273.381-.164.082-.735.191-1.394-.273-.659-.464-1.339-1.12-1.831-1.612-.492-.492-1.23-1.394-1.667-1.94-.437-.546-1.066-1.339-1.066-2.023 0-.684.328-1.23.601-1.503.273-.273.601-.355.847-.355.246 0 .437.027.601.055.164.027.382.082.519.355.136.273.437.957.437 1.066 0 .109.027.218-.082.355-.109.136-.164.191-.273.3-.109.109-.218.218-.109.437.109.218.492.847.984 1.394.574.601 1.12.847 1.394.957.273.109.437.082.601-.055.164-.136.656-.765.82-1.039.164-.273.328-.218.546-.136.218.082 1.394.656 1.64.793.245.136.41.218.464.328.054.109.054.628-.273.957-.328.328-1.12.984-2.077.984-.165 0-.328-.027-.492-.055z"/></svg>
+          Book a Repair →
+        </a>
+      </div>
+
+      <div class="carousel-slide">
+        <div class="slide-bg-text">BUY</div>
+        <div class="slide-eyebrow" style="color:#f5a623">◆ Buy & Sell</div>
+        <h3 class="slide-title" style="color:#fff">Quality<br/><span style="color:#f5a623">Used LEDs</span></h3>
+        <p class="slide-desc">Every second-hand TV we sell is fully tested and checked. Get a great screen at half the price — backed by our expertise.</p>
+        <a href="tel:03317597714" class="slide-cta" style="background:#f5a623;color:#000">View Stock →</a>
+      </div>
+
+      <div class="carousel-slide">
+        <div class="slide-bg-text">40</div>
+        <div class="slide-eyebrow" style="color:#b388ff">◆ Deep Experience</div>
+        <h3 class="slide-title" style="color:#fff">40 Years<br/><span style="color:#b388ff">of Expertise</span></h3>
+        <p class="slide-desc">Since 1985, Mr. Saleem has been repairing TVs in Kharadar. Thousands of satisfied customers across Karachi trust his name.</p>
+        <a href="#experience" class="slide-cta" style="background:#b388ff;color:#000">Learn More →</a>
+      </div>
+
+      <div class="carousel-slide">
+        <div class="slide-bg-text">FAST</div>
+        <div class="slide-eyebrow" style="color:#69f0ae">◆ Quick Turnaround</div>
+        <h3 class="slide-title" style="color:#fff">Fast Repair,<br/><span style="color:#69f0ae">Fair Price</span></h3>
+        <p class="slide-desc">Most common repairs completed same day or within 24 hours. We know you can't be without your TV for long.</p>
+        <a href="tel:03317597714" class="slide-cta" style="background:#69f0ae;color:#000">Call Now →</a>
+      </div>
+
+    </div>
+  </div>
+  <div class="carousel-controls">
+    <button class="carousel-btn" id="prevBtn">←</button>
+    <div class="carousel-dots" id="carouselDots">
+      <button class="carousel-dot active"></button>
+      <button class="carousel-dot"></button>
+      <button class="carousel-dot"></button>
+      <button class="carousel-dot"></button>
+    </div>
+    <button class="carousel-btn" id="nextBtn">→</button>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="exp-grid">
+    <div class="reveal">
+      <div class="exp-badge">
+        <div class="exp-number">40</div>
+        <div class="exp-label">Years of Service</div>
+        <div class="exp-sublabel">EST. 1985 · KHARADAR, KARACHI</div>
+        <div class="mini-cards">
+          <div class="mini-card">
+            <div class="mini-card-num">All</div>
+            <div class="mini-card-label">Brands</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-num">All</div>
+            <div class="mini-card-label">Models</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-num">Fast</div>
+            <div class="mini-card-label">Turnaround</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-num">Fair</div>
+            <div class="mini-card-label">Pricing</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="section-eyebrow">About Us</div>
+      <h2 class="section-title">Mr. Saleem —<br/>Karachi's <span style="color:var(--electric)">LED Expert</span></h2>
+      <p style="color:var(--muted);line-height:1.8;margin:1.5rem 0">
+        For over four decades, Saleem Electronics has been the go-to destination for LED TV repair in Kharadar. 
+        What started as a small workshop has grown into a full-service repair and sales centre — trusted by thousands of families across Karachi.
+      </p>
+      <ul class="exp-list">
+        <li>Expert in all modern LED & Smart TV technologies including 4K, OLED-adjacent, and curved screens</li>
+        <li>Component-level board repair — saving customers thousands versus buying new boards</li>
+        <li>Honest diagnosis with upfront pricing before any work begins</li>
+        <li>Buy and sell quality used LED TVs — all tested and verified before sale</li>
+        <li>Located in the heart of Kharadar — easily accessible from all parts of Karachi</li>
+        <li>A reputation built entirely on word of mouth and repeat customers</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-header reveal" style="text-align:center;max-width:600px;margin:0 auto 4rem">
+    <div class="section-eyebrow">Get In Touch</div>
+    <h2 class="section-title">Visit Our Shop</h2>
+    <p class="section-sub" style="margin:0 auto">Walk in or call ahead — we're ready to help you get your TV back in perfect condition.</p>
+  </div>
+  <div class="contact-grid reveal">
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Shop Address</div>
+          <div class="contact-value">Shop #42, Machiyara Mansion,<br/>Kharadar, Karachi</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">Phone / WhatsApp</div>
+          <div class="contact-value"><a href="tel:03317597714">0331-7597714</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <div class="contact-label">Shop Hours</div>
+          <div class="contact-value">Mon – Sat: 10:00 AM – 8:00 PM<br/><span style="color:var(--red);font-size:.85rem">Sunday: Closed</span></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">⚡</div>
+        <div>
+          <div class="contact-label">Speciality</div>
+          <div class="contact-value">LED TV Repair · Buy & Sell Used TVs<br/>All Brands · All Models</div>
+        </div>
+      </div>
+
+      <!-- HOURS GRID -->
+      <div class="hours-grid" id="hoursGrid">
+        <div class="hour-day" data-day="1"><div class="hour-day-name">Mon</div><div class="hour-day-open">Open</div></div>
+        <div class="hour-day" data-day="2"><div class="hour-day-name">Tue</div><div class="hour-day-open">Open</div></div>
+        <div class="hour-day" data-day="3"><div class="hour-day-name">Wed</div><div class="hour-day-open">Open</div></div>
+        <div class="hour-day" data-day="4"><div class="hour-day-name">Thu</div><div class="hour-day-open">Open</div></div>
+        <div class="hour-day" data-day="5"><div class="hour-day-name">Fri</div><div class="hour-day-open">Open</div></div>
+        <div class="hour-day" data-day="6"><div class="hour-day-name">Sat</div><div class="hour-day-open">Open</div></div>
+        <div class="hour-day" data-day="0"><div class="hour-day-name">Sun</div><div class="hour-day-closed">Closed</div></div>
+      </div>
+    </div>
+
+    <div class="map-placeholder reveal">
+      <div class="map-grid-bg"></div>
+      <div class="map-pulse"></div>
+      <div class="map-pulse"></div>
+      <div class="map-pulse"></div>
+      <div class="map-pin">
+        <div class="map-pin-icon">📍</div>
+        <div class="map-pin-label">Saleem Electronics</div>
+        <div class="map-pin-addr">Shop #42, Machiyara Mansion<br/>Kharadar, Karachi</div>
+        <br/>
+        <a href="https://maps.google.com/?q=Machiyara+Mansion+Kharadar+Karachi" target="_blank" class="btn-primary" style="margin-top:1rem;font-size:.8rem">
+          🗺️ Open in Maps
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">Saleem Electronics</div>
+      <div class="footer-tagline">LED TV Repair & Sales · Kharadar, Karachi</div>
+    </div>
+    <div style="display:flex;gap:1rem">
+      <a href="tel:03317597714" class="btn-primary" style="font-size:.8rem">📞 Call Now</a>
+      <a href="https://wa.me/923317597714" class="btn-secondary" style="font-size:.8rem;display:inline-flex;align-items:center;gap:6px">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16" fill="currentColor"><path d="M16 1C7.729 1 1 7.729 1 16c0 2.694.703 5.228 1.93 7.424L1 31l7.744-2.03A14.93 14.93 0 0016 31c8.271 0 15-6.729 15-15S24.271 1 16 1zm0 27.5a12.43 12.43 0 01-6.355-1.744l-.455-.27-4.598 1.205 1.227-4.476-.297-.46A12.43 12.43 0 013.5 16C3.5 9.096 9.096 3.5 16 3.5S28.5 9.096 28.5 16 22.904 28.5 16 28.5z"/><path d="M22.003 19.178c-.328-.164-1.94-.957-2.24-1.066-.299-.109-.517-.164-.735.164-.218.328-.844 1.066-.035 1.285.218.054 1.394.492 2.241 1.339.847.847 1.34 1.887 1.394 2.023.054.136-.109.299-.273.381-.164.082-.735.191-1.394-.273-.659-.464-1.339-1.12-1.831-1.612-.492-.492-1.23-1.394-1.667-1.94-.437-.546-1.066-1.339-1.066-2.023 0-.684.328-1.23.601-1.503.273-.273.601-.355.847-.355.246 0 .437.027.601.055.164.027.382.082.519.355.136.273.437.957.437 1.066 0 .109.027.218-.082.355-.109.136-.164.191-.273.3-.109.109-.218.218-.109.437.109.218.492.847.984 1.394.574.601 1.12.847 1.394.957.273.109.437.082.601-.055.164-.136.656-.765.82-1.039.164-.273.328-.218.546-.136.218.082 1.394.656 1.64.793.245.136.41.218.464.328.054.109.054.628-.273.957-.328.328-1.12.984-2.077.984-.165 0-.328-.027-.492-.055z"/></svg>
+  WhatsApp
+</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Saleem Electronics · Shop #42, Machiyara Mansion, Kharadar, Karachi</span>
+    <span style="color:rgba(0,212,255,0.5)">40 Years of Trust ◆</span>
+  </div>
+</footer>
+
+<script>
+// ── CAROUSEL ──
+const track = document.getElementById('carouselTrack');
+const dots = document.querySelectorAll('.carousel-dot');
+let current = 0, total = 4, autoTimer;
+
+function goTo(n){
+  current = (n + total) % total;
+  track.style.transform = `translateX(-${current * 100}%)`;
+  dots.forEach((d,i) => d.classList.toggle('active', i === current));
+}
+function startAuto(){ autoTimer = setInterval(() => goTo(current + 1), 4500) }
+function resetAuto(){ clearInterval(autoTimer); startAuto() }
+
+document.getElementById('nextBtn').onclick = () => { goTo(current + 1); resetAuto() };
+document.getElementById('prevBtn').onclick = () => { goTo(current - 1); resetAuto() };
+dots.forEach((d, i) => d.onclick = () => { goTo(i); resetAuto() });
+
+// Touch swipe
+let startX = 0;
+track.addEventListener('touchstart', e => startX = e.touches[0].clientX, {passive:true});
+track.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - startX;
+  if(Math.abs(dx) > 40){ goTo(dx < 0 ? current + 1 : current - 1); resetAuto() }
+});
+startAuto();
+
+// ── SCROLL REVEAL ──
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible') });
+}, {threshold: 0.1, rootMargin: '0px 0px -50px 0px'});
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── HIGHLIGHT TODAY ──
+const today = new Date().getDay();
+document.querySelectorAll('.hour-day').forEach(el => {
+  if(parseInt(el.dataset.day) === today) el.classList.add('today');
+});
+
+// ── MOBILE MENU ──
+const burger = document.getElementById('navBurger');
+const mobileMenu = document.getElementById('mobileMenu');
+const overlay = document.getElementById('mobileOverlay');
+burger.addEventListener('click', () => {
+  const open = mobileMenu.classList.toggle('open');
+  overlay.classList.toggle('open', open);
+  burger.classList.toggle('open', open);
+});
+function closeMobileMenu(){
+  mobileMenu.classList.remove('open');
+  overlay.classList.remove('open');
+  burger.classList.remove('open');
+}
+
+// ── NAV SCROLL EFFECT ──
+const nav = document.querySelector('nav');
+window.addEventListener('scroll', () => {
+  nav.style.background = window.scrollY > 50
+    ? 'rgba(10,10,10,0.97)'
+    : 'rgba(10,10,10,0.85)';
+});
+
+// ── COUNTER ANIMATION ──
+function animateCount(el, target, suffix){
+  let start = 0;
+  const step = target / 60;
+  const timer = setInterval(() => {
+    start += step;
+    if(start >= target){ el.textContent = target + suffix; clearInterval(timer) }
+    else { el.textContent = Math.floor(start) + suffix }
+  }, 25);
+}
+const statObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      const nums = e.target.querySelectorAll('.stat-num');
+      // Only animate the "40+" stat
+      statObserver.unobserve(e.target);
+    }
+  });
+}, {threshold: 0.5});
+const heroSection = document.querySelector('.hero');
+if(heroSection) statObserver.observe(heroSection);
+</script>
+</body>
+</html>
